@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAM Design & Construction</title>
+  <link rel="shortcut icon" href="./img/Logo GAM.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Times New Roman', Times, serif; }
+    .navbar { background-color: #003366; }
+    .navbar a { color: white !important; }
+    .hero-section { background-color: #f8f9fa; padding: 60px 0; text-align: center; }
+    .imagen-port img { width: 100%; border-radius: 10px; transition: transform 0.3s ease; cursor: pointer; }
+    .imagen-port:hover img { transform: scale(1.05); }
+    .contact-form textarea, .contact-form input { margin-bottom: 10px; }
+    footer { background-color: #003366; color: white; padding: 20px 0; }
+    .social-icons a { color: white; font-size: 1.5rem; margin: 0 10px; }
+    .download-btn { margin-top: 15px; }
+    .project-view { display: none; }
+    .project-view.active { display: block; }
+    .footer-icon i { margin-right: 8px; }
+    .content-foo:hover, .social-icons a:hover, .btn:hover {
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      transition: box-shadow 0.3s ease;
+    }
+  
+    .social-icons a:active {
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      transform: scale(0.95);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">GAM</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#acerca">Acerca de</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#publicaciones">Publicaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="hero-section" id="inicio">
+    <div class="container">
+      <h1 class="display-4">
+  <div style="text-align: center;">GAM</div>
+  <div style="text-align: center;">Diseño y Construcción SAC</div>
+</h1>
+      <p class="lead">Portafolio profesional de Gerardo Alarcón Morales</p>
+    </div>
+  </section>
+
+  <!-- ACERCA DE MI -->
+  <section id="acerca" class="py-5 bg-light">
+    <div class="container" data-aos="fade-up">
+      <h2 class="mb-4">Acerca de mí</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <img src="./img/Gerardo 2.jpg" alt="Foto de Gerardo" class="img-fluid rounded">
+        </div>
+        <div class="col-md-8">
+          <p>Hola, mi nombre es <strong>Gerardo Alarcón Morales</strong>, Ingeniero Civil egresado de la Universidad Señor de Sipán. Tengo experiencia en elaboración de expedientes técnicos en edificaciones, así como en saneamiento y sistemas de georreferenciación geográfica.</p>
+          <p>Manejo herramientas como AutoCAD, Civil 3D, Revit, SketchUp, ArcGIS Pro, QGIS y RStudio.</p>
+          <a href="./img/CV_Alarcon_page-0001.jpg" download class="btn btn-primary download-btn">Descargar CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="py-5">
+    <div class="container" data-aos="fade-up">
+      <h2 class="mb-4">Proyectos</h2>
+      <div class="row g-3">
+        <div class="col-sm-6 col-md-3">
+          <div class="imagen-port" onclick="mostrarProyecto('revit')">
+            <img src="./img/Revit.jpg" alt="Revit">
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="imagen-port" onclick="mostrarProyecto('autocad')">
+            <img src="./img/AutoCAD.jpg" alt="AutoCAD">
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="imagen-port" onclick="mostrarProyecto('arcgis')">
+            <img src="./img/ArcGis.jpg" alt="ArcGIS">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETALLES PROYECTOS -->
+  <section class="project-view container py-5" id="proyecto-detalle">
+    <button class="btn btn-secondary mb-4" onclick="volverAProyectos()">&larr; Volver a proyectos</button>
+    <div id="contenido-proyecto"></div>
+  </section>
+
+  <!-- PUBLICACIONES -->
+  <section id="publicaciones" class="py-5 bg-light">
+    <div class="container" data-aos="fade-up">
+      <h2 class="mb-4">Publicaciones</h2>
+      <div class="card">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <a href="https://proyectosdeinversion-nassirsapagchain-2edicion.academia.edu/GERARDOANDR%C3%89ALARC%C3%93NMORALES" target="_blank">
+              <img src="./img/Academia.jpg" class="img-fluid rounded-start" alt="Academia">
+            </a>
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <p class="card-text">Elaboración de manuales paso a paso para programación aplicada a la ingeniería civil.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="py-5">
+    <div class="container" data-aos="fade-up">
+      <h2 class="mb-4">Contáctame</h2>
+      <form action="https://formsubmit.co/alarconmoralesgerardoandre@gmail.com" method="POST" class="contact-form">
+        <input type="text" name="nombre" class="form-control" placeholder="Tu nombre" required>
+        <input type="email" name="email" class="form-control" placeholder="Tu correo" required>
+        <textarea name="mensaje" class="form-control" rows="5" placeholder="Tu mensaje" required></textarea>
+        <button type="submit" class="btn btn-success">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center">
+    <div class="container">
+      <div class="row mb-3">
+        <div class="col footer-icon">
+          <h5><i class="fas fa-phone"></i></h5>
+          <p>979559173</p>
+        </div>
+        <div class="col footer-icon">
+          <h5><i class="fas fa-envelope"></i></h5>
+          <p>alarconmoralesgerardoandre@gmail.com</p>
+        </div>
+      </div>
+      <div class="social-icons mb-3">
+        <a href="https://www.linkedin.com/in/gerardo-andr%C3%A9-alarc%C3%B3n-morales/" class="me-2"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.youtube.com/channel/UCe_r2vkWH8V3XpxGZQ3ePcg" class="me-2"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tumblr.com/blog/ingaam21" class="me-2"><i class="fab fa-tumblr"></i></a>
+        <a href="https://www.instagram.com/gerardoandre.alarconmorales/"><i class="fab fa-instagram"></i></a>
+      </div>
+      <p>&copy; 2025 GAM Diseño & Construcción</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script> AOS.init(); </script>
+  <script>
+    function mostrarProyecto(nombre) {
+      const contenedor = document.getElementById('contenido-proyecto');
+      let contenido = '';
+      if (nombre === 'revit') {
+        contenido = '<h3>Proyecto Revit</h3><p>Modelado BIM de estructuras y arquitectura en proyectos de edificación multifamiliar.</p><img src="./img/Revit.jpg" class="img-fluid rounded">';
+      } else if (nombre === 'autocad') {
+        contenido = '<h3>Proyecto AutoCAD</h3><p>Planos técnicos y detalles constructivos desarrollados con precisión y eficiencia.</p><img src="./img/AutoCAD.jpg" class="img-fluid rounded">';
+      } else if (nombre === 'arcgis') {
+        contenido = '<h3>Proyecto ArcGIS</h3><p>Mapas temáticos y análisis geoespacial para proyectos de saneamiento urbano.</p><img src="./img/ArcGis.jpg" class="img-fluid rounded">';
+      }
+      document.getElementById('proyecto-detalle').classList.add('active');
+      document.getElementById('proyectos').style.display = 'none';
+      contenedor.innerHTML = contenido;
+    }
+
+    function volverAProyectos() {
+      document.getElementById('proyecto-detalle').classList.remove('active');
+      document.getElementById('proyectos').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
